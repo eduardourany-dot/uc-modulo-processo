@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>UC Módulo Processo</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --uc-black: #0a0a0a;
+  --uc-graphite: #2a2a2a;
+  --uc-warm-gray: #6b6b68;
+  --uc-line: #d4cfc0;
+  --uc-cream: #faf6ec;
+  --uc-paper: #fafaf7;
+  --uc-paper-warm: #f5f3ec;
+  --uc-gold: #8a6f3d;
+  --uc-gold-soft: #c9b687;
+  --uc-red: #a8472d;
+  --uc-amber: #b87f1c;
+  --uc-green: #4a7c4a;
+  --uc-green-soft: #d4e8d4;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: 'EB Garamond', 'Times New Roman', serif;
+  background: var(--uc-paper);
+  color: var(--uc-black);
+  font-size: 16px;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+/* Layout */
+.app {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+.sidebar {
+  background: var(--uc-black);
+  color: var(--uc-cream);
+  padding: 24px 18px;
+  border-right: 1px solid var(--uc-line);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.brand {
+  border-bottom: 1px solid rgba(201, 182, 135, 0.2);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+.brand-name {
+  font-family: 'EB Garamond', serif;
+  font-size: 18px;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  color: var(--uc-gold-soft);
+  line-height: 1.2;
+}
+.brand-tag {
+  font-size: 11px;
+  font-style: italic;
+  color: var(--uc-warm-gray);
+  margin-top: 4px;
+  font-family: 'Inter', sans-serif;
+}
+.nav-section {
+  font-size: 10px;
+  font-variant: small-caps;
+  letter-spacing: 0.16em;
+  color: rgba(201, 182, 135, 0.5);
+  margin: 16px 0 6px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--uc-cream);
+  margin-bottom: 2px;
+  transition: background 0.1s;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+.nav-item:hover { background: rgba(201, 182, 135, 0.08); }
+.nav-item.active {
+  background: rgba(201, 182, 135, 0.15);
+  color: var(--uc-gold-soft);
+}
+.nav-item .icon { font-size: 16px; opacity: 0.7; }
+.nav-item.disabled {
+  color: var(--uc-warm-gray);
+  cursor: not-allowed;
+}
+.nav-item.disabled .badge-soon {
+  background: rgba(184, 127, 28, 0.2);
+  color: var(--uc-amber);
+  font-size: 9px;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  padding: 1px 6px;
+  border-radius: 2px;
+  margin-left: auto;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+}
+.brand-footer {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  right: 18px;
+  font-size: 10px;
+  color: var(--uc-warm-gray);
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  text-align: center;
+  border-top: 1px solid rgba(201, 182, 135, 0.1);
+  padding-top: 12px;
+}
+
+.main {
+  padding: 24px 32px 60px;
+  max-width: 1100px;
+}
+.page-title {
+  font-size: 28px;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  color: var(--uc-black);
+}
+.page-title::before { content: "§ "; color: var(--uc-gold); }
+.page-subtitle {
+  font-size: 14px;
+  color: var(--uc-warm-gray);
+  font-style: italic;
+  margin-top: 2px;
+}
+.page-header {
+  border-bottom: 1px solid var(--uc-line);
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+  font-family: 'EB Garamond', serif;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 18px;
+  border: 1px solid var(--uc-black);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: white;
+  color: var(--uc-black);
+}
+.btn:hover { background: var(--uc-cream); }
+.btn-primary {
+  background: var(--uc-black);
+  color: var(--uc-gold-soft);
+}
+.btn-primary:hover { background: var(--uc-graphite); }
+.btn-gold {
+  background: var(--uc-gold);
+  color: white;
+  border-color: var(--uc-gold);
+}
+.btn-gold:hover { background: #6f5a31; }
+.btn-outline { background: transparent; }
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--uc-graphite);
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.btn-ghost:hover { background: var(--uc-paper-warm); }
+.btn-danger {
+  background: white;
+  color: var(--uc-red);
+  border-color: var(--uc-red);
+}
+.btn-danger:hover { background: #fbeae6; }
+.btn-sm { padding: 5px 12px; font-size: 13px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Cards */
+.card {
+  background: white;
+  border: 1px solid var(--uc-line);
+  border-radius: 6px;
+  padding: 18px 22px;
+  margin-bottom: 16px;
+}
+.card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  color: var(--uc-black);
+  margin-bottom: 10px;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+/* Welcome screen */
+.welcome {
+  text-align: center;
+  padding: 60px 40px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.welcome h2 {
+  font-size: 28px;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  color: var(--uc-black);
+  margin-bottom: 12px;
+}
+.welcome p {
+  color: var(--uc-graphite);
+  margin-bottom: 24px;
+  line-height: 1.7;
+}
+.welcome-icon {
+  font-size: 64px;
+  color: var(--uc-gold-soft);
+  margin-bottom: 20px;
+}
+
+/* Forms */
+.field { margin-bottom: 14px; }
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--uc-graphite);
+  font-family: 'EB Garamond', serif;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+.input, select, textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--uc-line);
+  border-radius: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  background: white;
+  color: var(--uc-graphite);
+}
+.input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--uc-gold);
+  box-shadow: 0 0 0 2px rgba(138, 111, 61, 0.15);
+}
+textarea {
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.5;
+  font-family: 'EB Garamond', serif;
+  font-size: 15px;
+}
+.help-text {
+  font-size: 12px;
+  color: var(--uc-warm-gray);
+  margin-top: 3px;
+  font-style: italic;
+}
+
+/* Process list */
+.process-card {
+  background: white;
+  border: 1px solid var(--uc-line);
+  border-left: 3px solid var(--uc-gold);
+  border-radius: 4px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+}
+.process-card:hover {
+  border-left-color: var(--uc-black);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+.process-card-name {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 4px;
+  color: var(--uc-black);
+}
+.process-card-meta {
+  font-size: 12px;
+  color: var(--uc-warm-gray);
+  margin-bottom: 2px;
+  font-family: 'Inter', sans-serif;
+}
+.process-card-meta strong { color: var(--uc-graphite); font-weight: 500; }
+.process-card-cnj {
+  font-family: 'Inter', monospace;
+  font-size: 11px;
+  color: var(--uc-warm-gray);
+}
+.process-analyses-badge {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: var(--uc-gold-soft);
+  color: var(--uc-black);
+  font-size: 10px;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--uc-line);
+  margin-bottom: 18px;
+}
+.tab {
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  color: var(--uc-warm-gray);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.tab.active {
+  color: var(--uc-black);
+  border-bottom-color: var(--uc-gold);
+}
+.tab.disabled {
+  color: var(--uc-line);
+  cursor: not-allowed;
+}
+
+/* Process detail */
+.process-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--uc-line);
+}
+.process-header h2 {
+  font-size: 22px;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.process-header .meta {
+  font-size: 13px;
+  color: var(--uc-warm-gray);
+}
+
+.id-grid {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 6px 14px;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+}
+.id-grid dt { color: var(--uc-warm-gray); }
+.id-grid dd { color: var(--uc-graphite); }
+
+/* Analysis card */
+.analysis-card {
+  background: var(--uc-cream);
+  border: 1px solid var(--uc-gold-soft);
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.analysis-card:hover { background: var(--uc-paper-warm); }
+.analysis-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.analysis-version {
+  font-size: 11px;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  background: var(--uc-gold);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+.analysis-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  background: white;
+  border: 1px solid var(--uc-gold-soft);
+  color: var(--uc-graphite);
+  padding: 1px 8px;
+  border-radius: 2px;
+  margin-left: 6px;
+}
+.analysis-meta {
+  font-size: 12px;
+  color: var(--uc-warm-gray);
+  font-family: 'Inter', sans-serif;
+}
+.analysis-preview {
+  font-size: 13px;
+  color: var(--uc-graphite);
+  margin-top: 6px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+.modal {
+  background: white;
+  border-radius: 8px;
+  max-width: 720px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 24px 28px;
+  position: relative;
+}
+.modal h2 {
+  font-size: 20px;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+  color: var(--uc-black);
+  border-bottom: 1px solid var(--uc-line);
+  padding-bottom: 10px;
+}
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--uc-line);
+}
+.modal-actions .btn { flex: 1; }
+
+/* Steps */
+.step-indicator {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.step-pill {
+  flex: 1;
+  height: 6px;
+  background: var(--uc-line);
+  border-radius: 3px;
+  position: relative;
+}
+.step-pill.active { background: var(--uc-gold); }
+.step-pill.done { background: var(--uc-green); }
+.step-label {
+  font-size: 11px;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  color: var(--uc-warm-gray);
+  margin-top: 4px;
+  text-align: center;
+}
+
+/* Markdown rendering */
+.markdown-content {
+  line-height: 1.7;
+  color: var(--uc-graphite);
+}
+.markdown-content h1, .markdown-content h2, .markdown-content h3, .markdown-content h4 {
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  color: var(--uc-black);
+  margin: 1.4em 0 0.6em;
+  font-weight: 600;
+}
+.markdown-content h1 { font-size: 22px; border-bottom: 1px solid var(--uc-line); padding-bottom: 6px; }
+.markdown-content h2 { font-size: 18px; color: var(--uc-gold); }
+.markdown-content h3 { font-size: 15px; }
+.markdown-content p { margin-bottom: 0.9em; }
+.markdown-content ul, .markdown-content ol { margin: 0.6em 0 0.9em 24px; }
+.markdown-content li { margin-bottom: 4px; }
+.markdown-content strong { color: var(--uc-black); }
+.markdown-content em { color: var(--uc-graphite); }
+.markdown-content code {
+  background: var(--uc-paper-warm);
+  padding: 1px 5px;
+  border-radius: 2px;
+  font-family: 'Inter', monospace;
+  font-size: 0.9em;
+  color: var(--uc-gold);
+}
+.markdown-content blockquote {
+  border-left: 3px solid var(--uc-gold-soft);
+  background: var(--uc-cream);
+  padding: 8px 14px;
+  margin: 0.8em 0;
+  font-style: italic;
+}
+.markdown-content hr {
+  border: none;
+  border-top: 1px solid var(--uc-line);
+  margin: 1.5em 0;
+}
+
+/* Toast */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.toast {
+  background: var(--uc-black);
+  color: var(--uc-cream);
+  padding: 12px 18px;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 240px;
+  font-size: 13px;
+  transition: opacity 0.3s;
+  border-left: 3px solid var(--uc-gold);
+}
+.toast.success { border-left-color: var(--uc-green); }
+.toast.error { border-left-color: var(--uc-red); }
+.toast-title {
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+.toast-msg {
+  font-size: 12px;
+  color: rgba(250, 246, 236, 0.7);
+  font-family: 'Inter', sans-serif;
+}
+
+/* Empty states */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--uc-warm-gray);
+}
+.empty-state-icon {
+  font-size: 48px;
+  opacity: 0.4;
+  margin-bottom: 12px;
+}
+.empty-state h3 {
+  font-size: 16px;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  color: var(--uc-graphite);
+  margin-bottom: 6px;
+}
+.empty-state p {
+  font-size: 13px;
+  max-width: 400px;
+  margin: 0 auto 16px;
+  line-height: 1.6;
+}
+
+/* Search bar */
+.search-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.search-bar .input { flex: 1; }
+
+.code-block {
+  background: var(--uc-paper-warm);
+  border: 1px solid var(--uc-line);
+  border-radius: 4px;
+  padding: 12px;
+  font-family: 'Inter', monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 400px;
+  overflow-y: auto;
+  color: var(--uc-graphite);
+  line-height: 1.55;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar {
+    position: static;
+    height: auto;
+    padding: 14px;
+  }
+  .brand-footer { position: static; margin-top: 14px; }
+  .main { padding: 18px 16px 60px; }
+}
+
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-name">UC<br>Módulo Processo</div>
+      <div class="brand-tag">Análise estratégica · v0.1</div>
+    </div>
+
+    <div class="nav-section">Frentes</div>
+    <div class="nav-item" data-route="processes" onclick="navigate('processes')">
+      <span class="icon">📋</span>
+      <span>Processos</span>
+    </div>
+    <div class="nav-item disabled" title="Disponível na conversa 4">
+      <span class="icon">📊</span>
+      <span>Carteira</span>
+      <span class="badge-soon">soon</span>
+    </div>
+    <div class="nav-item disabled" title="Disponível na conversa 3">
+      <span class="icon">⚖</span>
+      <span>Petições</span>
+      <span class="badge-soon">soon</span>
+    </div>
+    <div class="nav-item disabled" title="Disponível na conversa 2">
+      <span class="icon">📑</span>
+      <span>Ficha completa</span>
+      <span class="badge-soon">soon</span>
+    </div>
+
+    <div class="nav-section">Sistema</div>
+    <div class="nav-item" data-route="import" onclick="navigate('import')">
+      <span class="icon">⬇</span>
+      <span>Importar</span>
+    </div>
+    <div class="nav-item" data-route="settings" onclick="navigate('settings')">
+      <span class="icon">⚙</span>
+      <span>Configurações</span>
+    </div>
+
+    <div class="brand-footer">
+      Urany de Castro Advocacia<br>
+      Protótipo isolado · não toca v4.2.2
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main" id="main"></main>
+
+</div>
+
+<div id="modalContainer"></div>
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+'use strict';
+
+// ============================================================================
+// Estado global da aplicação
+// ============================================================================
+const state = {
+  route: 'processes',
+  processes: [],
+  currentProcessId: null,
+  analyses: [],
+  search: '',
+  filter: { area: 'all' }
+};
+
+// ============================================================================
+// Utilities
+// ============================================================================
+const $ = id => document.getElementById(id);
+
+function uid() {
+  return 'p' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+}
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c =>
+    ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c])
+  );
+}
+
+function formatDate(d, opts = {}) {
+  if (!d) return '';
+  const date = (typeof d === 'number') ? new Date(d) : new Date(d);
+  if (isNaN(date.getTime())) return String(d);
+  if (opts.relative) {
+    const diff = Date.now() - date.getTime();
+    const days = Math.floor(diff / 86400000);
+    if (days === 0) return 'hoje';
+    if (days === 1) return 'ontem';
+    if (days < 7) return `há ${days} dias`;
+    if (days < 30) return `há ${Math.floor(days/7)} sem`;
+    return date.toLocaleDateString('pt-BR');
+  }
+  return date.toLocaleDateString('pt-BR') + (opts.time ? ' ' + date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '');
+}
+
+function toast(title, msg = '', type = 'info') {
+  const c = $('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.innerHTML = `<div class="toast-title">${escapeHtml(title)}</div>${msg ? `<div class="toast-msg">${escapeHtml(msg)}</div>` : ''}`;
+  c.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 4500);
+}
+
+// ============================================================================
+// IndexedDB layer
+// ============================================================================
+const DB_NAME = 'uc_modulo';
+const DB_VERSION = 1;
+
+const DB = {
+  _db: null,
+  async open() {
+    if (this._db) return this._db;
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onerror = () => reject(req.error);
+      req.onsuccess = () => { this._db = req.result; resolve(this._db); };
+      req.onupgradeneeded = e => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('processes')) db.createObjectStore('processes', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('analyses')) {
+          const s = db.createObjectStore('analyses', { keyPath: 'id' });
+          s.createIndex('processId', 'processId', { unique: false });
+        }
+        if (!db.objectStoreNames.contains('petitions')) db.createObjectStore('petitions', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('settings')) db.createObjectStore('settings', { keyPath: 'key' });
+      };
+    });
+  },
+  async tx(store, mode = 'readonly') {
+    const db = await this.open();
+    return db.transaction(store, mode).objectStore(store);
+  },
+  async getAll(store) {
+    const s = await this.tx(store);
+    return new Promise((res, rej) => {
+      const r = s.getAll();
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+  },
+  async get(store, key) {
+    const s = await this.tx(store);
+    return new Promise((res, rej) => {
+      const r = s.get(key);
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+  },
+  async put(store, item) {
+    const s = await this.tx(store, 'readwrite');
+    return new Promise((res, rej) => {
+      const r = s.put(item);
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+  },
+  async delete(store, key) {
+    const s = await this.tx(store, 'readwrite');
+    return new Promise((res, rej) => {
+      const r = s.delete(key);
+      r.onsuccess = () => res();
+      r.onerror = () => rej(r.error);
+    });
+  },
+  async getByIndex(store, indexName, key) {
+    const s = await this.tx(store);
+    const idx = s.index(indexName);
+    return new Promise((res, rej) => {
+      const r = idx.getAll(key);
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+  },
+  async clear(store) {
+    const s = await this.tx(store, 'readwrite');
+    return new Promise((res, rej) => {
+      const r = s.clear();
+      r.onsuccess = () => res();
+      r.onerror = () => rej(r.error);
+    });
+  },
+  async setSetting(key, value) {
+    return this.put('settings', { key, value });
+  },
+  async getSetting(key, defaultValue = null) {
+    const r = await this.get('settings', key);
+    return r ? r.value : defaultValue;
+  }
+};
+
+// ============================================================================
+// Routing
+// ============================================================================
+async function navigate(route, params = {}) {
+  state.route = route;
+  Object.assign(state, params);
+
+  // Update sidebar active state
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.route === route);
+  });
+
+  // Render
+  switch (route) {
+    case 'processes': await renderProcessList(); break;
+    case 'process': await renderProcessDetail(); break;
+    case 'import': await renderImport(); break;
+    case 'settings': await renderSettings(); break;
+    default: await renderProcessList();
+  }
+}
+
+// ============================================================================
+// Tela: lista de processos
+// ============================================================================
+async function renderProcessList() {
+  state.processes = await DB.getAll('processes');
+  const main = $('main');
+
+  // Empty state — sem processos importados ainda
+  if (state.processes.length === 0) {
+    main.innerHTML = `
+      <div class="welcome">
+        <div class="welcome-icon">⚖</div>
+        <h2>Bem-vindo ao Módulo de Processo</h2>
+        <p>Este é um protótipo isolado para análise estratégica e gestão avançada de processos. Para começar, importe sua carteira do app principal (UC Jurídico).</p>
+        <button class="btn btn-primary" onclick="navigate('import')">Importar carteira</button>
+      </div>
+    `;
+    return;
+  }
+
+  // Estatísticas rápidas
+  const allAnalyses = await DB.getAll('analyses');
+  const stats = {
+    total: state.processes.length,
+    analysed: new Set(allAnalyses.map(a => a.processId)).size,
+    totalAnalyses: allAnalyses.length
+  };
+
+  // Filtros
+  const areas = [...new Set(state.processes.map(p => p.area).filter(Boolean))].sort();
+  const filtered = state.processes.filter(p => {
+    if (state.filter.area !== 'all' && p.area !== state.filter.area) return false;
+    if (state.search) {
+      const q = state.search.toLowerCase();
+      return (p.name || '').toLowerCase().includes(q)
+          || (p.cnj || '').toLowerCase().includes(q)
+          || (p.client || '').toLowerCase().includes(q);
+    }
+    return true;
+  });
+
+  // Contagem de análises por processo (para badges)
+  const analysisCount = {};
+  allAnalyses.forEach(a => {
+    analysisCount[a.processId] = (analysisCount[a.processId] || 0) + 1;
+  });
+
+  main.innerHTML = `
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Processos</h1>
+        <p class="page-subtitle">${stats.total} cadastrados · ${stats.analysed} com análise · ${stats.totalAnalyses} análises ao todo</p>
+      </div>
+      <button class="btn btn-outline" onclick="navigate('import')">⬇ Reimportar</button>
+    </div>
+
+    <div class="search-bar">
+      <input type="text" class="input" id="searchInput" placeholder="Buscar por nome, CNJ ou cliente…" value="${escapeHtml(state.search)}">
+      <select class="input" id="areaFilter" style="max-width: 220px;">
+        <option value="all">Todas as áreas</option>
+        ${areas.map(a => `<option value="${escapeHtml(a)}" ${state.filter.area === a ? 'selected' : ''}>${escapeHtml(a)}</option>`).join('')}
+      </select>
+    </div>
+
+    ${filtered.length === 0 ? `
+      <div class="empty-state">
+        <div class="empty-state-icon">🔍</div>
+        <h3>Nenhum processo encontrado</h3>
+        <p>Ajuste os filtros ou limpe a busca.</p>
+      </div>
+    ` : `
+      <div class="card-grid">
+        ${filtered.map(p => `
+          <div class="process-card" onclick="navigate('process', { currentProcessId: '${p.id}' })">
+            ${analysisCount[p.id] ? `<span class="process-analyses-badge">${analysisCount[p.id]} análise${analysisCount[p.id] > 1 ? 's' : ''}</span>` : ''}
+            <div class="process-card-name">${escapeHtml(p.name || 'Sem nome')}</div>
+            <div class="process-card-meta">
+              ${p.client ? `<strong>${escapeHtml(p.client)}</strong> · ` : ''}
+              ${p.area ? escapeHtml(p.area) : ''}
+              ${p.polo ? ` · ${escapeHtml(p.polo)}` : ''}
+            </div>
+            ${p.court ? `<div class="process-card-meta">${escapeHtml(p.court)}</div>` : ''}
+            ${p.cnj ? `<div class="process-card-cnj">${escapeHtml(p.cnj)}</div>` : ''}
+          </div>
+        `).join('')}
+      </div>
+    `}
+  `;
+
+  // Wire events
+  $('searchInput').addEventListener('input', e => {
+    state.search = e.target.value;
+    renderProcessList();
+  });
+  $('areaFilter').addEventListener('change', e => {
+    state.filter.area = e.target.value;
+    renderProcessList();
+  });
+}
+
+// ============================================================================
+// Tela: detalhe do processo
+// ============================================================================
+async function renderProcessDetail() {
+  if (!state.currentProcessId) { navigate('processes'); return; }
+  const p = await DB.get('processes', state.currentProcessId);
+  if (!p) {
+    toast('Processo não encontrado', '', 'error');
+    navigate('processes');
+    return;
+  }
+
+  // Carrega análises
+  const analyses = await DB.getByIndex('analyses', 'processId', p.id);
+  analyses.sort((a, b) => b.generatedAt - a.generatedAt);
+
+  const main = $('main');
+  main.innerHTML = `
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">${escapeHtml(p.name || 'Sem nome')}</h1>
+        <p class="page-subtitle">${escapeHtml(p.cnj || 'sem CNJ')}</p>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline btn-sm" onclick="navigate('processes')">← Voltar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Identificação</h3>
+      <dl class="id-grid">
+        ${p.client ? `<dt>Cliente</dt><dd>${escapeHtml(p.client)}</dd>` : ''}
+        ${p.court ? `<dt>Tribunal/Vara</dt><dd>${escapeHtml(p.court)}</dd>` : ''}
+        ${p.area ? `<dt>Área</dt><dd>${escapeHtml(p.area)}</dd>` : ''}
+        ${p.type ? `<dt>Tipo</dt><dd>${escapeHtml(p.type)}</dd>` : ''}
+        ${p.polo ? `<dt>Polo</dt><dd>${escapeHtml(p.polo)}</dd>` : ''}
+        ${p.datajudData?.dataAjuizamento ? `<dt>Ajuizado em</dt><dd>${formatDate(p.datajudData.dataAjuizamento)}</dd>` : ''}
+        ${p.datajudData?.valorCausa ? `<dt>Valor da causa</dt><dd>R$ ${Number(p.datajudData.valorCausa).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</dd>` : ''}
+      </dl>
+
+      ${p.partes?.ativo?.length || p.partes?.passivo?.length ? `
+        <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dotted var(--uc-line);">
+          ${p.partes?.ativo?.length ? `
+            <div style="margin-bottom: 8px;">
+              <span style="font-size: 11px; font-variant: small-caps; letter-spacing: 0.06em; color: var(--uc-warm-gray);">Polo Ativo</span>
+              <div style="font-size: 13px; color: var(--uc-graphite);">${p.partes.ativo.map(escapeHtml).join(' · ')}</div>
+            </div>
+          ` : ''}
+          ${p.partes?.passivo?.length ? `
+            <div>
+              <span style="font-size: 11px; font-variant: small-caps; letter-spacing: 0.06em; color: var(--uc-warm-gray);">Polo Passivo</span>
+              <div style="font-size: 13px; color: var(--uc-graphite);">${p.partes.passivo.map(escapeHtml).join(' · ')}</div>
+            </div>
+          ` : ''}
+        </div>
+      ` : ''}
+    </div>
+
+    <div class="page-header" style="margin-top: 30px;">
+      <div>
+        <h2 style="font-size: 22px; font-variant: small-caps; letter-spacing: 0.04em;">Análises estratégicas</h2>
+        <p class="page-subtitle">${analyses.length} versão${analyses.length === 1 ? '' : 'es'} · cada análise é um snapshot do raciocínio jurídico em uma data</p>
+      </div>
+      <button class="btn btn-primary" onclick="newAnalysisFlow('${p.id}')">+ Nova análise</button>
+    </div>
+
+    ${analyses.length === 0 ? `
+      <div class="empty-state">
+        <div class="empty-state-icon">📝</div>
+        <h3>Nenhuma análise ainda</h3>
+        <p>Gere a primeira análise estratégica deste processo. O módulo monta o prompt completo com seus critérios das userPreferences, você cola no Claude, e a resposta volta como artefato versionado.</p>
+        <button class="btn btn-primary" onclick="newAnalysisFlow('${p.id}')">+ Nova análise</button>
+      </div>
+    ` : `
+      <div>
+        ${analyses.map(a => `
+          <div class="analysis-card" onclick="viewAnalysis('${a.id}')">
+            <div class="analysis-card-header">
+              <div>
+                <span class="analysis-version">v${a.version}</span>
+                ${a.tags?.length ? a.tags.map(t => `<span class="analysis-tag">${escapeHtml(t)}</span>`).join('') : ''}
+              </div>
+              <span class="analysis-meta">${formatDate(a.generatedAt, { relative: true })} · ${escapeHtml(a.generatedBy || 'manual')}</span>
+            </div>
+            ${a.notes ? `<div style="font-size: 12px; color: var(--uc-warm-gray); font-style: italic; margin-bottom: 4px;">📌 ${escapeHtml(a.notes)}</div>` : ''}
+            <div class="analysis-preview">${escapeHtml((a.response || '').slice(0, 280))}${(a.response || '').length > 280 ? '…' : ''}</div>
+          </div>
+        `).join('')}
+      </div>
+    `}
+  `;
+}
+
+// ============================================================================
+// Fluxo: Nova análise (3 etapas)
+// ============================================================================
+async function newAnalysisFlow(processId) {
+  const p = await DB.get('processes', processId);
+  if (!p) return;
+
+  // Estado do wizard
+  const wizard = {
+    step: 1,
+    processId,
+    process: p,
+    config: {
+      tag: '',
+      model: 'claude-opus-4-7',
+      notes: ''
+    },
+    prompt: '',
+    response: ''
+  };
+
+  showAnalysisWizard(wizard);
+}
+
+function showAnalysisWizard(wizard) {
+  const existingModal = document.querySelector('.modal-backdrop');
+  if (existingModal) existingModal.remove();
+
+  const modal = document.createElement('div');
+  modal.className = 'modal-backdrop';
+
+  const stepHtml = renderWizardStep(wizard);
+  modal.innerHTML = `
+    <div class="modal" style="max-width: 760px;">
+      <h2>Nova análise · ${escapeHtml(wizard.process.name)}</h2>
+
+      <div class="step-indicator">
+        <div class="step-pill ${wizard.step >= 1 ? (wizard.step > 1 ? 'done' : 'active') : ''}"></div>
+        <div class="step-pill ${wizard.step >= 2 ? (wizard.step > 2 ? 'done' : 'active') : ''}"></div>
+        <div class="step-pill ${wizard.step >= 3 ? 'active' : ''}"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 11px; font-variant: small-caps; letter-spacing: 0.06em; color: var(--uc-warm-gray); margin-bottom: 18px;">
+        <span style="${wizard.step === 1 ? 'color: var(--uc-gold); font-weight:600;' : ''}">1. Configurar</span>
+        <span style="${wizard.step === 2 ? 'color: var(--uc-gold); font-weight:600;' : ''}">2. Revisar prompt</span>
+        <span style="${wizard.step === 3 ? 'color: var(--uc-gold); font-weight:600;' : ''}">3. Colar resposta</span>
+      </div>
+
+      ${stepHtml}
+    </div>
+  `;
+  $('modalContainer').appendChild(modal);
+
+  // Wire step buttons
+  wireWizardStep(wizard, modal);
+}
+
+function renderWizardStep(wizard) {
+  if (wizard.step === 1) {
+    return `
+      <div class="field">
+        <label>Tag desta análise</label>
+        <input type="text" class="input" id="wizTag" value="${escapeHtml(wizard.config.tag)}" placeholder="ex: inicial · pré-audiência · estratégia recurso">
+        <p class="help-text">Categorização livre para você localizar depois.</p>
+      </div>
+
+      <div class="field">
+        <label>Modelo Claude que vai gerar</label>
+        <select class="input" id="wizModel">
+          <option value="claude-opus-4-7" ${wizard.config.model === 'claude-opus-4-7' ? 'selected' : ''}>Claude Opus 4.7 (mais capaz, mais lento)</option>
+          <option value="claude-sonnet-4-6" ${wizard.config.model === 'claude-sonnet-4-6' ? 'selected' : ''}>Claude Sonnet 4.6 (rápido)</option>
+          <option value="manual" ${wizard.config.model === 'manual' ? 'selected' : ''}>Outro/manual (vou anotar depois)</option>
+        </select>
+        <p class="help-text">Apenas para registro — você usa o modelo que quiser no Claude.ai.</p>
+      </div>
+
+      <div class="field">
+        <label>Anotação livre (opcional)</label>
+        <textarea class="input" id="wizNotes" placeholder="Observações sobre o contexto da análise, foco específico, etc.">${escapeHtml(wizard.config.notes)}</textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-outline" data-wiz="cancel">Cancelar</button>
+        <button class="btn btn-primary" data-wiz="next">Próximo →</button>
+      </div>
+    `;
+  }
+
+  if (wizard.step === 2) {
+    return `
+      <p style="font-size: 13px; color: var(--uc-graphite); margin-bottom: 12px; line-height: 1.6;">
+        O prompt abaixo já foi montado com base nos seus critérios das <strong>userPreferences</strong> (advogado sênior, 7 etapas obrigatórias) e nos dados disponíveis do processo. Revise e edite se necessário antes de copiar.
+      </p>
+
+      <div class="field">
+        <label>Prompt completo</label>
+        <textarea class="input" id="wizPrompt" style="min-height: 380px; font-size: 13px; font-family: 'Inter', monospace;">${escapeHtml(wizard.prompt)}</textarea>
+        <p class="help-text">${(wizard.prompt || '').length.toLocaleString('pt-BR')} caracteres. Edite à vontade.</p>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-outline" data-wiz="back">← Voltar</button>
+        <button class="btn btn-gold" data-wiz="copy-prompt">📋 Copiar prompt</button>
+        <button class="btn btn-primary" data-wiz="next">Próximo →</button>
+      </div>
+    `;
+  }
+
+  if (wizard.step === 3) {
+    return `
+      <p style="font-size: 13px; color: var(--uc-graphite); margin-bottom: 12px; line-height: 1.6;">
+        Cole abaixo a resposta gerada pelo Claude.ai (ou outra IA). O texto pode estar em <strong>markdown</strong> (com <code>##</code>, <code>**</code>, etc.) — o módulo renderiza formatado depois.
+      </p>
+
+      <div class="field">
+        <label>Resposta da IA</label>
+        <textarea class="input" id="wizResponse" style="min-height: 380px;" placeholder="Cole aqui a análise completa que o Claude gerou.">${escapeHtml(wizard.response)}</textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-outline" data-wiz="back">← Voltar</button>
+        <button class="btn btn-primary" data-wiz="save">Salvar análise</button>
+      </div>
+    `;
+  }
+}
+
+function wireWizardStep(wizard, modal) {
+  modal.querySelectorAll('[data-wiz]').forEach(btn => {
+    btn.addEventListener('click', () => handleWizardAction(btn.dataset.wiz, wizard, modal));
+  });
+}
+
+async function handleWizardAction(action, wizard, modal) {
+  switch (action) {
+    case 'cancel':
+      modal.remove();
+      break;
+
+    case 'next':
+      if (wizard.step === 1) {
+        // Salva config e monta prompt
+        wizard.config.tag = document.getElementById('wizTag').value.trim();
+        wizard.config.model = document.getElementById('wizModel').value;
+        wizard.config.notes = document.getElementById('wizNotes').value.trim();
+        wizard.prompt = buildAnalysisPrompt(wizard.process);
+        wizard.step = 2;
+      } else if (wizard.step === 2) {
+        wizard.prompt = document.getElementById('wizPrompt').value;
+        wizard.step = 3;
+      }
+      modal.remove();
+      showAnalysisWizard(wizard);
+      break;
+
+    case 'back':
+      if (wizard.step === 2) {
+        // Captura possíveis edições antes de voltar
+        wizard.prompt = document.getElementById('wizPrompt').value;
+        wizard.step = 1;
+      } else if (wizard.step === 3) {
+        wizard.response = document.getElementById('wizResponse').value;
+        wizard.step = 2;
+      }
+      modal.remove();
+      showAnalysisWizard(wizard);
+      break;
+
+    case 'copy-prompt':
+      const promptText = document.getElementById('wizPrompt').value;
+      try {
+        await navigator.clipboard.writeText(promptText);
+        toast('Prompt copiado', 'Cole no Claude.ai e volte para a próxima etapa', 'success');
+      } catch (err) {
+        toast('Erro ao copiar', 'Selecione manualmente e copie com Ctrl+C', 'error');
+      }
+      break;
+
+    case 'save':
+      const response = document.getElementById('wizResponse').value.trim();
+      if (!response) {
+        toast('Resposta vazia', 'Cole a análise gerada pelo Claude antes de salvar.', 'error');
+        return;
+      }
+
+      // Calcula próxima versão
+      const existing = await DB.getByIndex('analyses', 'processId', wizard.processId);
+      const nextVersion = existing.length + 1;
+
+      const tags = wizard.config.tag ? wizard.config.tag.split(/[,;]/).map(s => s.trim()).filter(Boolean) : [];
+
+      const analysis = {
+        id: uid(),
+        processId: wizard.processId,
+        version: nextVersion,
+        promptUsed: wizard.prompt,
+        response,
+        responseFormat: detectFormat(response),
+        generatedAt: Date.now(),
+        generatedBy: wizard.config.model,
+        tags,
+        notes: wizard.config.notes
+      };
+
+      await DB.put('analyses', analysis);
+      modal.remove();
+      toast('Análise salva', `Versão ${nextVersion} criada`, 'success');
+      renderProcessDetail();
+      break;
+  }
+}
+
+function detectFormat(text) {
+  if (/^#{1,6}\s/m.test(text) || /\*\*[^*]+\*\*/.test(text) || /^\s*[-*]\s/m.test(text)) {
+    return 'markdown';
+  }
+  return 'plain';
+}
+
+// ============================================================================
+// Construção do prompt — usa o template das userPreferences
+// ============================================================================
+function buildAnalysisPrompt(p) {
+  // Monta a seção de dados do processo
+  const partesText = [];
+  if (p.partes?.ativo?.length) partesText.push('POLO ATIVO: ' + p.partes.ativo.join(', '));
+  if (p.partes?.passivo?.length) partesText.push('POLO PASSIVO: ' + p.partes.passivo.join(', '));
+  
+  const advsText = [];
+  if (p.advogados?.ativo?.length) {
+    advsText.push('Advogados polo ativo: ' + p.advogados.ativo.map(a => `${a.nome} (${a.oab})`).join(', '));
+  }
+  if (p.advogados?.passivo?.length) {
+    advsText.push('Advogados polo passivo: ' + p.advogados.passivo.map(a => `${a.nome} (${a.oab})`).join(', '));
+  }
+
+  const valorText = p.datajudData?.valorCausa
+    ? `R$ ${Number(p.datajudData.valorCausa).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`
+    : '(não informado)';
+
+  const ajuizamentoText = p.datajudData?.dataAjuizamento
+    ? formatDate(p.datajudData.dataAjuizamento)
+    : '(não informado)';
+
+  const assuntosText = p.datajudData?.assuntos?.length
+    ? p.datajudData.assuntos.slice(0, 5).join(' · ')
+    : '(não informados)';
+
+  const movimentosText = p.datajudData?.movimentos?.length
+    ? '\n\nÚltimas movimentações:\n' + p.datajudData.movimentos.slice(0, 15).map(m =>
+        `  - ${formatDate(m.data)}: ${m.nome}${m.complemento ? ' (' + m.complemento + ')' : ''}`
+      ).join('\n')
+    : '';
+
+  // O prompt segue o padrão das userPreferences do Eduardo
+  return `Você é um advogado sênior brasileiro especialista em ${p.area || '[ÁREA DO DIREITO]'}.
+Analise o processo judicial abaixo com rigor técnico, profundidade doutrinária
+e alinhamento à jurisprudência majoritária dos tribunais superiores.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DADOS DO PROCESSO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• Número do processo: ${p.cnj || '[não informado]'}
+• Tribunal/Vara: ${p.court || '[não informado]'}
+• Tipo de ação: ${p.type || p.datajudData?.classe || '[não informado]'}
+• Fase processual atual: [a inferir das movimentações abaixo]
+• Nosso cliente: ${p.client || '[não informado]'} (polo: ${p.polo || '[não informado]'})
+• Parte adversa: ${getAdverseParty(p)}
+• Objeto/valor em disputa: ${valorText}
+• Data de ajuizamento: ${ajuizamentoText}
+• Assuntos: ${assuntosText}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PARTES E ADVOGADOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${partesText.length ? partesText.join('\n') : '(partes não disponíveis nos dados importados)'}
+${advsText.length ? '\n' + advsText.join('\n') : ''}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DOCUMENTOS E PEÇAS DISPONÍVEIS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${movimentosText || '[Nenhuma movimentação importada. Inserir manualmente se necessário.]'}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+INSTRUÇÕES DE ANÁLISE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Execute obrigatoriamente as etapas abaixo, nesta ordem:
+
+**1. SÍNTESE FÁTICA**
+Resuma os fatos centrais da demanda de forma objetiva e cronológica.
+Identifique os fatos incontroversos e os fatos controvertidos.
+
+**2. MAPEAMENTO DAS TESES DA PARTE ADVERSA**
+Liste e analise cada argumento apresentado pela parte contrária, classificando-os em:
+- Teses com maior potencial de acolhimento pelo tribunal
+- Teses frágeis ou sem respaldo jurisprudencial
+- Teses processuais (preliminares/prejudiciais)
+- Teses de mérito
+
+**3. ANÁLISE JURÍDICA FUNDAMENTADA**
+Para cada tese adversa identificada:
+a) Cite a legislação aplicável (indicando artigo, lei e redação vigente)
+b) Apresente doutrina real e identificada (autor, obra, edição, página)
+c) Cite jurisprudência REAL dos tribunais superiores (STF, STJ, TST ou tribunal competente),
+   com número do acórdão, relator, turma/câmara e data de julgamento. NÃO fabricar ementas
+   nem precedentes.
+d) Indique se há Tema de Repercussão Geral (STF) ou Recurso Repetitivo (STJ) sobre a
+   matéria, com número do tema e tese fixada.
+
+**4. PONTOS CRÍTICOS E RISCOS**
+Identifique:
+- Fragilidades da posição do nosso cliente
+- Documentos ou provas que podem ser desfavoráveis
+- Risco de sucumbência total ou parcial (alto / médio / baixo)
+- Eventuais nulidades ou irregularidades processuais detectadas
+
+**5. OPORTUNIDADES PROCESSUAIS E ESTRATÉGIAS**
+Sugira, de forma fundamentada:
+- Medidas processuais imediatas cabíveis (exceções, impugnações, reconvenção,
+  incidentes, cautelares, tutelas)
+- Provas a requerer (documental, pericial, testemunhal, inspeção)
+- Recursos cabíveis contra eventuais decisões desfavoráveis
+- Possibilidade e conveniência de acordo ou transação
+
+**6. PLANO DE AÇÃO — PRÓXIMOS PASSOS**
+Liste as ações recomendadas em ordem de prioridade, com:
+- Prazo (se houver)
+- Peça ou providência a adotar
+- Objetivo estratégico de cada medida
+
+**7. SÍNTESE EXECUTIVA**
+Parágrafo final com avaliação global do processo: perspectiva de êxito,
+estratégia central recomendada e maior risco a neutralizar.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RESTRIÇÕES OBRIGATÓRIAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✗ NÃO fabricar jurisprudência, doutrina, legislação, ementa ou número de processo inexistente
+✗ NÃO inventar citações doutrinárias
+✗ NÃO afirmar como certo aquilo que for incerto — use "possivelmente",
+  "há precedentes no sentido de" ou "recomenda-se verificar"
+✗ NÃO omitir riscos desfavoráveis ao cliente
+✓ Se não houver jurisprudência consolidada, diga expressamente e indique o
+  estado atual do debate nos tribunais
+✓ Priorize sempre precedentes vinculantes ou de tribunais superiores`;
+}
+
+function getAdverseParty(p) {
+  if (!p.partes) return '[não informado]';
+  if (p.polo === 'Defesa' && p.partes.ativo?.length) return p.partes.ativo.join(', ');
+  if (p.polo === 'Ataque' && p.partes.passivo?.length) return p.partes.passivo.join(', ');
+  return '[não informado]';
+}
+
+// ============================================================================
+// Visualização de análise (markdown rendering)
+// ============================================================================
+async function viewAnalysis(analysisId) {
+  const a = await DB.get('analyses', analysisId);
+  if (!a) return;
+
+  const renderedHtml = a.responseFormat === 'markdown'
+    ? renderMarkdown(a.response)
+    : '<pre style="white-space: pre-wrap; font-family: \'EB Garamond\', serif;">' + escapeHtml(a.response) + '</pre>';
+
+  const modal = document.createElement('div');
+  modal.className = 'modal-backdrop';
+  modal.innerHTML = `
+    <div class="modal" style="max-width: 880px;">
+      <h2>Análise v${a.version} ${a.tags?.length ? a.tags.map(t => `<span class="analysis-tag">${escapeHtml(t)}</span>`).join('') : ''}</h2>
+      <div class="analysis-meta" style="margin-bottom: 14px;">
+        Gerada ${formatDate(a.generatedAt, { time: true })} · ${escapeHtml(a.generatedBy || 'manual')}
+        ${a.notes ? ` · 📌 ${escapeHtml(a.notes)}` : ''}
+      </div>
+      <div class="markdown-content">${renderedHtml}</div>
+
+      <div class="modal-actions" style="flex-wrap: wrap;">
+        <button class="btn btn-outline btn-sm" onclick="copyAnalysis('${a.id}')">📋 Copiar texto</button>
+        <button class="btn btn-outline btn-sm" onclick="exportAnalysis('${a.id}')">⬇ Exportar TXT</button>
+        <button class="btn btn-outline btn-sm" onclick="viewAnalysisPrompt('${a.id}')">🔍 Ver prompt</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteAnalysis('${a.id}')">Excluir</button>
+        <button class="btn btn-primary btn-sm" onclick="this.closest('.modal-backdrop').remove()">Fechar</button>
+      </div>
+    </div>
+  `;
+  $('modalContainer').appendChild(modal);
+}
+
+async function copyAnalysis(id) {
+  const a = await DB.get('analyses', id);
+  if (!a) return;
+  await navigator.clipboard.writeText(a.response);
+  toast('Análise copiada', '', 'success');
+}
+
+async function exportAnalysis(id) {
+  const a = await DB.get('analyses', id);
+  if (!a) return;
+  const p = await DB.get('processes', a.processId);
+  const filename = `analise-${(p?.name || 'processo').replace(/[^\w]+/g, '_')}-v${a.version}.txt`;
+  const content = `ANÁLISE ESTRATÉGICA · v${a.version}\n` +
+                  `Processo: ${p?.name || ''} (${p?.cnj || ''})\n` +
+                  `Gerada em: ${formatDate(a.generatedAt, { time: true })}\n` +
+                  `Modelo: ${a.generatedBy}\n` +
+                  (a.tags?.length ? `Tags: ${a.tags.join(', ')}\n` : '') +
+                  (a.notes ? `Anotação: ${a.notes}\n` : '') +
+                  '\n' + '═'.repeat(60) + '\n\n' +
+                  a.response;
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+  toast('Exportado', filename, 'success');
+}
+
+async function viewAnalysisPrompt(id) {
+  const a = await DB.get('analyses', id);
+  if (!a) return;
+
+  const modal = document.createElement('div');
+  modal.className = 'modal-backdrop';
+  modal.innerHTML = `
+    <div class="modal" style="max-width: 760px;">
+      <h2>Prompt usado · análise v${a.version}</h2>
+      <p style="font-size: 12px; color: var(--uc-warm-gray); margin-bottom: 12px; font-style: italic;">
+        Exatamente o texto que foi mandado para a IA gerar esta análise.
+      </p>
+      <div class="code-block">${escapeHtml(a.promptUsed)}</div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="navigator.clipboard.writeText(${JSON.stringify(a.promptUsed)}); toast('Prompt copiado', '', 'success');">📋 Copiar prompt</button>
+        <button class="btn btn-primary" onclick="this.closest('.modal-backdrop').remove()">Fechar</button>
+      </div>
+    </div>
+  `;
+  $('modalContainer').appendChild(modal);
+}
+
+async function deleteAnalysis(id) {
+  if (!confirm('Excluir esta análise? Não pode ser desfeito.')) return;
+  await DB.delete('analyses', id);
+  document.querySelectorAll('.modal-backdrop').forEach(m => m.remove());
+  toast('Análise excluída', '', 'success');
+  renderProcessDetail();
+}
+
+// ============================================================================
+// Markdown rendering (leve, suporta o essencial)
+// ============================================================================
+function renderMarkdown(md) {
+  if (!md) return '';
+  let html = escapeHtml(md);
+
+  // Code blocks (``` ... ```) - protege antes
+  const codeBlocks = [];
+  html = html.replace(/```([\s\S]*?)```/g, (m, code) => {
+    codeBlocks.push(code);
+    return `\u0000CODEBLOCK${codeBlocks.length - 1}\u0000`;
+  });
+
+  // Headers
+  html = html.replace(/^###### (.*?)$/gm, '<h6>$1</h6>');
+  html = html.replace(/^##### (.*?)$/gm, '<h5>$1</h5>');
+  html = html.replace(/^#### (.*?)$/gm, '<h4>$1</h4>');
+  html = html.replace(/^### (.*?)$/gm, '<h3>$1</h3>');
+  html = html.replace(/^## (.*?)$/gm, '<h2>$1</h2>');
+  html = html.replace(/^# (.*?)$/gm, '<h1>$1</h1>');
+
+  // Bold and italic
+  html = html.replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>');
+  html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
+
+  // Inline code
+  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+
+  // Horizontal rule
+  html = html.replace(/^[-*_]{3,}$/gm, '<hr>');
+
+  // Blockquotes
+  html = html.replace(/^&gt; (.*?)$/gm, '<blockquote>$1</blockquote>');
+
+  // Lists (basic)
+  html = html.replace(/^[*\-] (.+)$/gm, '<li>$1</li>');
+  html = html.replace(/^\d+\. (.+)$/gm, '<li class="ol-item">$1</li>');
+  // Wrap consecutive li
+  html = html.replace(/(<li>[\s\S]+?<\/li>(\n<li>[\s\S]+?<\/li>)*)/g, '<ul>$1</ul>');
+  html = html.replace(/<ul>(<li class="ol-item">[\s\S]+?)<\/ul>/g, '<ol>$1</ol>');
+  html = html.replace(/class="ol-item"/g, '');
+
+  // Paragraphs (linhas vazias separam parágrafos)
+  html = html.split(/\n\s*\n/).map(block => {
+    block = block.trim();
+    if (!block) return '';
+    // Já é um bloco HTML (header, list, blockquote, code) → não embrulha
+    if (/^<(h[1-6]|ul|ol|blockquote|pre|hr)/i.test(block)) return block;
+    return '<p>' + block.replace(/\n/g, '<br>') + '</p>';
+  }).join('\n');
+
+  // Restaura code blocks
+  html = html.replace(/\u0000CODEBLOCK(\d+)\u0000/g, (m, i) => {
+    return '<pre><code>' + escapeHtml(codeBlocks[Number(i)]) + '</code></pre>';
+  });
+
+  return html;
+}
+
+// ============================================================================
+// Tela: Importar
+// ============================================================================
+async function renderImport() {
+  const main = $('main');
+  const existing = await DB.getAll('processes');
+
+  main.innerHTML = `
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Importar carteira</h1>
+        <p class="page-subtitle">Traz processos do app principal (UC Jurídico v4.2.2) para cá</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Como importar</h3>
+      <ol style="margin-left: 24px; line-height: 2; font-size: 14px;">
+        <li>No app principal (UC Jurídico v4.2.2), vá em <strong>Configurações → Backup → Exportar backup</strong></li>
+        <li>Salve o arquivo <code>uc-juridico-backup-XXX.json</code> no computador</li>
+        <li>Aqui, clique em <strong>"Selecionar arquivo"</strong> abaixo e escolha o backup</li>
+        <li>Os processos serão importados (análises e configurações deste módulo permanecem)</li>
+      </ol>
+
+      <div style="margin-top: 18px; padding: 14px; background: var(--uc-cream); border-radius: 4px; font-size: 13px;">
+        ${existing.length === 0
+          ? `<strong>Status:</strong> nenhum processo importado ainda.`
+          : `<strong>Status:</strong> ${existing.length} processo${existing.length > 1 ? 's' : ''} já importado${existing.length > 1 ? 's' : ''}. Reimportar vai <strong>substituir</strong> os dados de capa, mas <strong>preserva</strong> as análises geradas.`}
+      </div>
+
+      <div style="margin-top: 18px;">
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none;">
+        <button class="btn btn-primary" onclick="document.getElementById('importFile').click()">Selecionar arquivo de backup</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Sobre o isolamento</h3>
+      <p style="font-size: 13px; line-height: 1.7; color: var(--uc-graphite);">
+        Este módulo usa um banco de dados separado (<code>uc_modulo</code>), diferente do banco do app principal (<code>uc_juridico</code>). Importação faz cópia local — alterações aqui não afetam o app principal e vice-versa. Para ressincronizar, basta reimportar.
+      </p>
+    </div>
+  `;
+
+  $('importFile').addEventListener('change', handleImportFile);
+}
+
+async function handleImportFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  try {
+    const text = await file.text();
+    const data = JSON.parse(text);
+
+    if (!data.processes || !Array.isArray(data.processes)) {
+      toast('Backup inválido', 'O arquivo não parece ser um backup do UC Jurídico.', 'error');
+      return;
+    }
+
+    // Importa apenas processes (não toca em analyses, settings, etc.)
+    let imported = 0;
+    for (const proc of data.processes) {
+      // Adiciona metadata de importação
+      const enriched = {
+        ...proc,
+        importedAt: Date.now(),
+        lastImportedFrom: 'backup-' + (data.version || 'unknown')
+      };
+      await DB.put('processes', enriched);
+      imported++;
+    }
+
+    toast('Importação concluída', `${imported} processo${imported > 1 ? 's' : ''} importado${imported > 1 ? 's' : ''}`, 'success');
+    setTimeout(() => navigate('processes'), 800);
+  } catch (err) {
+    toast('Erro ao ler arquivo', err.message, 'error');
+  }
+}
+
+// ============================================================================
+// Tela: Configurações
+// ============================================================================
+async function renderSettings() {
+  const main = $('main');
+  const stats = {
+    processes: (await DB.getAll('processes')).length,
+    analyses: (await DB.getAll('analyses')).length
+  };
+
+  main.innerHTML = `
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Configurações</h1>
+        <p class="page-subtitle">Estatísticas e controle do banco de dados local</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Conteúdo do módulo</h3>
+      <dl class="id-grid">
+        <dt>Processos importados</dt><dd>${stats.processes}</dd>
+        <dt>Análises geradas</dt><dd>${stats.analyses}</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <h3>Apagar dados</h3>
+      <p style="font-size: 13px; color: var(--uc-graphite); line-height: 1.6; margin-bottom: 12px;">
+        Estes botões removem dados <strong>apenas deste módulo</strong>. O app principal não é afetado.
+      </p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="btn btn-danger btn-sm" onclick="confirmReset('analyses')">Apagar todas as análises</button>
+        <button class="btn btn-danger btn-sm" onclick="confirmReset('processes')">Apagar todos os processos</button>
+        <button class="btn btn-danger btn-sm" onclick="confirmReset('all')">Apagar tudo (reset total)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Sobre este protótipo</h3>
+      <p style="font-size: 13px; line-height: 1.7;">
+        UC Módulo Processo · v0.1 — implementa apenas a <strong>Frente C (Análise estratégica)</strong>. As frentes A, B e D estão em desenvolvimento separado, conforme planejamento de 4 conversas focadas. Quando completas, este módulo poderá ser integrado ao app principal como aba nova ou continuar isolado.
+      </p>
+    </div>
+  `;
+}
+
+async function confirmReset(scope) {
+  const messages = {
+    analyses: 'Apagar TODAS as análises? Os processos importados permanecem.',
+    processes: 'Apagar TODOS os processos? As análises ficam órfãs (não conseguirá vê-las).',
+    all: 'RESET TOTAL: apagar processos + análises + configurações deste módulo. Não toca o app principal.'
+  };
+  if (!confirm(messages[scope])) return;
+
+  if (scope === 'analyses' || scope === 'all') await DB.clear('analyses');
+  if (scope === 'processes' || scope === 'all') await DB.clear('processes');
+  if (scope === 'all') await DB.clear('settings');
+
+  toast('Apagado', '', 'success');
+  setTimeout(() => navigate(scope === 'all' ? 'processes' : 'settings'), 600);
+}
+
+// ============================================================================
+// Bootstrap
+// ============================================================================
+window.addEventListener('DOMContentLoaded', async () => {
+  // Registra service worker se possível
+  if ('serviceWorker' in navigator) {
+    try {
+      await navigator.serviceWorker.register('service-worker.js');
+    } catch (err) {
+      console.warn('Service worker não registrado:', err);
+    }
+  }
+
+  // Abre o banco e renderiza
+  await DB.open();
+  navigate('processes');
+});
+</script>
+</body>
+</html>
